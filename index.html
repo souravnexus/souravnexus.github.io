@@ -64,24 +64,31 @@ h2{font-size:2.4rem;margin-bottom:28px}
 #sphere{position:relative;height:340px;overflow:hidden}
 #sphere span{position:absolute;left:50%;top:50%;font:700 1.4rem Syne,sans-serif;color:var(--b);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#intro,.dot{display:none}}
+.paper{border:2px solid var(--c);animation:pulse 2.5s ease-in-out infinite alternate}
+.badge{display:inline-block;background:var(--c);color:#12061a;font-weight:600;border-radius:99px;padding:4px 14px;margin-bottom:14px}
+@keyframes pulse{from{box-shadow:0 0 12px var(--a)}to{box-shadow:0 0 55px var(--c)}}
 </style>
 </head>
 <body>
 <div id="intro" aria-hidden="true"></div><div class="floor"></div><div id="bar"></div><div class="aurora"></div><canvas id="bg"></canvas>
-<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a><button id="mode">Light / dark</button></nav>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Publication</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a><button id="mode">Light / dark</button></nav>
 <main>
 <header>
   <div class="photo"><span>SR</span><img src="profile.jpg" alt="Sourav Roy" onerror="this.remove()"></div>
   <h1>Sourav Roy</h1>
   <p id="type">Developer</p>
-  <div><a class="btn" href="#projects">View projects</a><a class="btn" href="https://github.com/souravnexus">Open GitHub</a></div>
+  <div><a class="btn" href="#research">★ IEEE paper</a><a class="btn" href="#projects">View projects</a><a class="btn" href="https://github.com/souravnexus">Open GitHub</a></div>
 </header>
 <section id="about" class="reveal"><h2>About me</h2><p>Write two or three sentences about what you study or do, what excites you and what you are looking for.</p>
 </section>
 <section id="skills" class="reveal"><h2>Skills</h2><div id="sphere"></div></section>
 <section id="projects" class="reveal"><h2>Projects</h2><div class="tabs" id="tabs"></div>
 <div class="card"><h3 id="pn">Project name one</h3><p id="pd">What it does.</p><div class="flow" id="pf"></div><a id="pl" href="https://github.com/souravnexus">View code</a></div></section>
-<section id="research" class="reveal"><h2>Research</h2><div class="card"><h3>Paper or study title</h3><p>Short summary, venue and year. Delete this section if you don't need it.</p></div></section>
+<section id="research" class="reveal"><h2>Publication</h2><div class="card paper"><span class="badge">★ First author · IEEE Xplore</span>
+<h3 id="paper-title">Harnessing Vision Language Models for Negation Sensitivity in Visual Question Answering</h3>
+<p><strong>Sourav Roy</strong>, Fardin Alam, Yeash Zuddan Ali, Hussain Md. Sahariyar, Md. Nahin Alam, Ahmed Faizul Haque Dhrubo, Mohammad Abdul Qayum</p>
+<p>Does a model notice the word “not”? This work tests BLIP and CLIP on paired original and negated yes/no questions about the same image.</p>
+<a class="btn" href="https://ieeexplore.ieee.org/document/11542405">Read the paper</a></div></section>
 <section id="journey" class="reveal"><h2>Journey</h2><div class="time"><div><h3>Current role or study</h3><p>Organisation, years and what you do.</p></div><div><h3>Earlier step</h3><p>School, internship or course.</p></div></div></section>
 <section id="contact" class="reveal"><h2>Let's talk</h2>
   <a class="btn" href="mailto:you@example.com">Email me</a><a class="btn" href="https://www.linkedin.com/">LinkedIn</a><a class="btn" href="https://orcid.org/">ORCID</a>
@@ -113,7 +120,7 @@ if(!s&&!calm&&Math.random()<.01)s={x:Math.random()*cv.width,y:Math.random()*cv.h
 if(s){g.globalAlpha=s.l;g.lineWidth=2;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-90,s.y-45);g.stroke();s.x+=10;s.y+=5;s.l-=.02;if(s.l<=0)s=null}
 if(!calm)requestAnimationFrame(draw)}draw();
 // Edit: name, description, steps, link
-let projects=[1,2,3].map(n=>['Project '+n,'What this project does and why it matters.',['Input','Your method','Result'],'https://github.com/souravnexus']);
+let projects=[['UMORDA','Team project: a decision-support system covering 15 tasks in five domains. Q-learning agents choose the actions, with safety rules in some tasks, and an LLM handles the conversation.',['Python','Q-learning','Gymnasium','LLM','TF-IDF retrieval'],'https://github.com/souravnexus/Multi-Environment-RL-Agent'],['Smart Home STM32','Team project, lead engineer: Bluetooth appliance control plus sensor-driven light and fan on an STM32 Blue Pill. Works fully offline.',['STM32','C','HC-05 Bluetooth','DHT11','IR sensor','Relay'],'https://github.com/souravnexus/Smart-Home-stm32-bluepill']];
 function show(k){const [n,d,f,l]=projects[k];pn.textContent=n;pd.textContent=d;pl.href=l;
 pf.innerHTML=f.map((s,j)=>`<span style="animation-delay:${j*.25}s">${s}</span>`).join('');
 [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
@@ -133,7 +140,7 @@ fetch('https://api.github.com/users/souravnexus/repos?per_page=100&sort=updated'
 .then(r=>r.ok?r.json():[]).then(list=>{
 const picked=list.filter(r=>!r.fork&&(r.topics||[]).includes('portfolio'));
 if(!picked.length)return;
-projects=picked.map(r=>[r.name.replace(/[-_]/g,' '),r.description||'No description yet.',[r.language,...r.topics.filter(x=>x!=='portfolio')].filter(Boolean).map(x=>x.replace(/[<>&]/g,'')),r.html_url]);
+projects=[...projects.slice(0,2),...picked.filter(r=>!['Multi-Environment-RL-Agent','Smart-Home-stm32-bluepill'].includes(r.name)).map(r=>[r.name.replace(/[-_]/g,' '),r.description||'No description yet.',[r.language,...r.topics.filter(x=>x!=='portfolio')].filter(Boolean).map(x=>x.replace(/[<>&]/g,'')),r.html_url])];
 tabs.innerHTML='';
 projects.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(k);tabs.append(b)});show(0);
 }).catch(()=>{});
