@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sourav Roy | souravnexus</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050816;--ink:#f1edff;--soft:#b3abd6;--a:#7c5cff;--b:#00e5ff;--c:#ff4fd8;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--b),var(--c));z-index:9}
+nav{position:sticky;top:0;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:14px;backdrop-filter:blur(10px);z-index:5}
+nav a{color:var(--ink);text-decoration:none;padding:4px 14px;border-radius:99px;transition:.3s}
+nav a:hover,nav a:focus-visible{background:var(--a);box-shadow:0 0 24px var(--a)}
+main{max-width:960px;margin:auto;padding:0 24px}
+header{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+h1,h2{font-family:Syne,sans-serif;line-height:1.05}
+h1{font-size:clamp(3rem,13vw,8rem);background:linear-gradient(90deg,var(--b),var(--a),var(--c),var(--b));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+@keyframes flow{to{background-position:300%}}
+#type{font-size:1.4rem;min-height:2.4em;color:var(--b)}
+.btn{display:inline-block;margin:8px;padding:12px 28px;border:2px solid var(--b);border-radius:99px;color:var(--ink);text-decoration:none;font-weight:600;transition:.3s}
+.btn:hover,.btn:focus-visible{background:var(--b);color:var(--bg);box-shadow:0 0 40px var(--b);transform:translateY(-4px) scale(1.05)}
+section{padding:80px 0}
+h2{font-size:2.4rem;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.card{background:#171036;border:1px solid #3a2d72;border-radius:20px;padding:28px;transition:transform .15s,box-shadow .3s,border-color .3s}
+.card:hover{border-color:var(--c);box-shadow:0 0 45px #ff4fd866}
+.card p{color:var(--soft);margin:10px 0}
+.card a{color:var(--b)}
+.marquee{overflow:hidden;white-space:nowrap;border-block:1px solid #3a2d72;padding:18px 0}
+.marquee div{display:inline-block;animation:slide 18s linear infinite;font:800 1.8rem Syne,sans-serif}
+.marquee:hover div{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(60px);transition:.8s}
+.reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.light{--bg:#f3f1ff;--ink:#171036;--soft:#514a75;--b:#006b80;color-scheme:light}
+.light .card{background:#fff}
+#mode{background:none;border:1px solid var(--a);color:var(--ink);border-radius:99px;padding:4px 14px;cursor:pointer}
+.stats{display:flex;gap:40px;flex-wrap:wrap;margin-top:28px}.stats b{display:block;font:800 3rem Syne,sans-serif;color:var(--c)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}.tabs button{font:inherit;color:var(--ink);background:none;border:1px solid var(--a);border-radius:12px;padding:8px 16px;cursor:pointer;transition:.3s}
+.tabs button:hover,.tabs button[aria-pressed=true]{background:var(--a);color:#fff;box-shadow:0 0 24px var(--a)}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.flow span{border:1px solid var(--b);border-radius:8px;padding:6px 12px;animation:pop .5s both}
+@keyframes pop{from{opacity:0;transform:scale(.5)}}
+.time{border-left:3px solid var(--a);padding-left:24px}.time div{margin-bottom:24px}
+.photo{position:relative;width:190px;height:190px;margin-bottom:28px;display:grid;place-items:center}
+.photo::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--b),var(--a),var(--c),var(--b));animation:spin 4s linear infinite;box-shadow:0 0 50px var(--a)}
+.photo span,.photo img{position:absolute;inset:6px;width:178px;height:178px;border-radius:50%;background:var(--bg);object-fit:cover}
+.photo span{display:grid;place-items:center;font:800 3.5rem Syne,sans-serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(60px);opacity:.45;background:radial-gradient(ellipse 45% 25% at 25% 30%,#00ffa3,transparent),radial-gradient(ellipse 40% 35% at 75% 25%,#7c5cff,transparent),radial-gradient(ellipse 50% 30% at 55% 80%,#ff4fd8,transparent);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,6%) rotate(12deg) scale(1.15)}}
+.light .aurora{opacity:.25}
+#intro{position:fixed;inset:0;z-index:20;background:#050816;color:#f1edff;display:flex;align-items:center;justify-content:center;font:800 clamp(2rem,9vw,5rem) Syne,sans-serif;pointer-events:none;animation:bye .5s 2s forwards}
+#intro span{white-space:pre;animation:fly .7s both}
+@keyframes fly{from{opacity:0;transform:translateY(80px) rotate(90deg) scale(3)}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
+.dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c);pointer-events:none;z-index:15;opacity:0}
+.floor{position:fixed;left:-50%;right:-50%;bottom:0;height:42vh;z-index:-1;pointer-events:none;opacity:.35;transform-origin:bottom;transform:perspective(300px) rotateX(60deg);background:linear-gradient(var(--c) 2px,transparent 2px) 0 0/100% 50px,linear-gradient(90deg,var(--a) 2px,transparent 2px) 0 0/60px 100%;animation:run 1.2s linear infinite}
+@keyframes run{to{background-position:0 50px,0 0}}
+#sphere{position:relative;height:340px;overflow:hidden}
+#sphere span{position:absolute;left:50%;top:50%;font:700 1.4rem Syne,sans-serif;color:var(--b);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#intro,.dot{display:none}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"></div><div class="floor"></div><div id="bar"></div><div class="aurora"></div><canvas id="bg"></canvas>
+<nav><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#journey">Journey</a><a href="#contact">Contact</a><a href="cv.pdf">CV</a><button id="mode">Light / dark</button></nav>
+<main>
+<header>
+  <div class="photo"><span>SR</span><img src="profile.jpg" alt="Sourav Roy" onerror="this.remove()"></div>
+  <h1>Sourav Roy</h1>
+  <p id="type">Developer</p>
+  <div><a class="btn" href="#projects">View projects</a><a class="btn" href="https://github.com/souravnexus">Open GitHub</a></div>
+</header>
+<section id="about" class="reveal"><h2>About me</h2><p>Write two or three sentences about what you study or do, what excites you and what you are looking for.</p>
+</section>
+<section id="skills" class="reveal"><h2>Skills</h2><div id="sphere"></div></section>
+<section id="projects" class="reveal"><h2>Projects</h2><div class="tabs" id="tabs"></div>
+<div class="card"><h3 id="pn">Project name one</h3><p id="pd">What it does.</p><div class="flow" id="pf"></div><a id="pl" href="https://github.com/souravnexus">View code</a></div></section>
+<section id="research" class="reveal"><h2>Research</h2><div class="card"><h3>Paper or study title</h3><p>Short summary, venue and year. Delete this section if you don't need it.</p></div></section>
+<section id="journey" class="reveal"><h2>Journey</h2><div class="time"><div><h3>Current role or study</h3><p>Organisation, years and what you do.</p></div><div><h3>Earlier step</h3><p>School, internship or course.</p></div></div></section>
+<section id="contact" class="reveal"><h2>Let's talk</h2>
+  <a class="btn" href="mailto:you@example.com">Email me</a><a class="btn" href="https://www.linkedin.com/">LinkedIn</a><a class="btn" href="https://orcid.org/">ORCID</a>
+</section>
+</main>
+<script>
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Edit these two lists
+const roles=['Developer','Learner','Problem solver'];
+const skills=['HTML','CSS','JavaScript','Python','Git'];
+const t=document.getElementById('type');let r=0,i=0,d=1;
+function type(){const w=roles[r];i+=d;t.textContent=w.slice(0,i)+'|';let ms=d>0?110:55;
+if(i===w.length){d=-1;ms=1400}else if(i===0){d=1;r=(r+1)%roles.length}setTimeout(type,ms)}
+if(!calm)type();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(s=>io.observe(s));
+addEventListener('scroll',()=>{bar.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'});
+if(!calm)document.querySelectorAll('.card').forEach(c=>{
+c.onmousemove=e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+c.style.transform=`perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) scale(1.03)`};
+c.onmouseleave=()=>c.style.transform=''});
+const cv=document.getElementById('bg'),g=cv.getContext('2d');
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener('resize',size);
+const p=Array.from({length:160},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,t:Math.random()*6}));
+let s=null;
+function draw(now=0){g.clearRect(0,0,cv.width,cv.height);g.fillStyle=g.strokeStyle=document.documentElement.classList.contains('light')?'#4a3fd1':'#fff';
+p.forEach(a=>{g.globalAlpha=.55+.45*Math.sin(now/600+a.t);g.beginPath();g.arc(a.x*cv.width,a.y*cv.height,a.r,0,7);g.fill()});
+if(!s&&!calm&&Math.random()<.01)s={x:Math.random()*cv.width,y:Math.random()*cv.height*.4,l:1};
+if(s){g.globalAlpha=s.l;g.lineWidth=2;g.beginPath();g.moveTo(s.x,s.y);g.lineTo(s.x-90,s.y-45);g.stroke();s.x+=10;s.y+=5;s.l-=.02;if(s.l<=0)s=null}
+if(!calm)requestAnimationFrame(draw)}draw();
+// Edit: name, description, steps, link
+let projects=[1,2,3].map(n=>['Project '+n,'What this project does and why it matters.',['Input','Your method','Result'],'https://github.com/souravnexus']);
+function show(k){const [n,d,f,l]=projects[k];pn.textContent=n;pd.textContent=d;pl.href=l;
+pf.innerHTML=f.map((s,j)=>`<span style="animation-delay:${j*.25}s">${s}</span>`).join('');
+[...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===k))}
+projects.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(k);tabs.append(b)});show(0);
+mode.onclick=()=>document.documentElement.classList.toggle('light');
+[...'Sourav Roy'].forEach((ch,k)=>{const s=document.createElement('span');s.textContent=ch;s.style.animationDelay=k*.09+'s';intro.append(s)});
+const tags=skills.map((w,k)=>{const el=document.createElement('span');el.textContent=w;sphere.append(el);
+const y=1-(k+.5)*2/skills.length,r=Math.sqrt(1-y*y),a=k*2.4;return{el,x:Math.cos(a)*r,y,z:Math.sin(a)*r}});
+let ang=0;(function spin(){const R=Math.min(sphere.clientWidth*.35,140),c=Math.cos(ang),s=Math.sin(ang);
+tags.forEach(t=>{const x=t.x*c-t.z*s,z=t.x*s+t.z*c;t.el.style.transform=`translate(-50%,-50%) translate(${x*R}px,${t.y*R}px) scale(${.75+(z+1)*.3})`;t.el.style.opacity=.35+(z+1)*.32});
+ang+=.01;if(!calm)requestAnimationFrame(spin)})();
+const dots=Array.from({length:14},()=>{const d=document.createElement('i');d.className='dot';document.body.append(d);return{d,x:0,y:0}});
+let at=null;addEventListener('pointermove',e=>at={x:e.clientX,y:e.clientY});
+if(!calm)(function trail(){if(at){let p=at;dots.forEach((o,k)=>{o.x+=(p.x-o.x)*.4;o.y+=(p.y-o.y)*.4;o.d.style.opacity=1-k/14;o.d.style.transform=`translate(${o.x}px,${o.y}px) scale(${1-k/16})`;p=o})}requestAnimationFrame(trail)})();
+// Show only your own repos tagged "portfolio"
+fetch('https://api.github.com/users/souravnexus/repos?per_page=100&sort=updated')
+.then(r=>r.ok?r.json():[]).then(list=>{
+const picked=list.filter(r=>!r.fork&&(r.topics||[]).includes('portfolio'));
+if(!picked.length)return;
+projects=picked.map(r=>[r.name.replace(/[-_]/g,' '),r.description||'No description yet.',[r.language,...r.topics.filter(x=>x!=='portfolio')].filter(Boolean).map(x=>x.replace(/[<>&]/g,'')),r.html_url]);
+tabs.innerHTML='';
+projects.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p[0];b.onclick=()=>show(k);tabs.append(b)});show(0);
+}).catch(()=>{});
+</script>
+</body>
+</html>
